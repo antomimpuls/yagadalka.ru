@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;500;600;700&amp;family=Assistant:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <script>
 const SITE_SETTINGS = {
-  'phoneNumber': '+79036362458',
-  'psychicName': 'Лидия Николаевна',
+  'phoneNumber': '+79608748011',
+  'psychicName': 'Татьяна Георгиевна',
   'city': 'Москва (район Таганский)',
   'address': 'г. Москва, ул. Верхняя Радищевская, д. 15/2, кабинет 12',
   'enableRedirect': false,
@@ -21,27 +21,27 @@ const SITE_SETTINGS = {
   'redirectDelaySeconds': 15,
   'siteUrl': 'https://yagadalka.ru/',
   'whatsappMessage': 'Здравствуйте, хочу обратиться к вам за помощью.',
-  'telegramEnabled': 1,
-  'telegramNickname': 'Lidya_00',
+  'telegramEnabled': true,
+  'telegramNickname': 'taro_tatiana_9999',
   'yandexMetrikaId': '112365232',
   'psychicImageURL': 'https://yagadalka.ru/photo-595acbe5c12042819a8fca3bd7b41ce6.jpg',
   'workingHours': 'ежедневно 08:00-22:00',
   'responseTime': '5 минут',
   'metrikaMessengerVisible': false
 ,
-  "maxEnabled": false,
-  "maxUrl": ""
+  "maxEnabled": true,
+  "maxUrl": "https://web.max.ru/:push?userId=25788893"
 };
-const PSYCHIC_NAME=SITE_SETTINGS.psychicName||'Лидия Николаевна';
+const PSYCHIC_NAME=SITE_SETTINGS.psychicName||'Татьяна Георгиевна';
 const PHONE_DIGITS=(SITE_SETTINGS.phoneNumber||'').replace(/\D/g,'');
 const WHATSAPP_MESSAGE=PSYCHIC_NAME ? `Здравствуйте, ${PSYCHIC_NAME}! Хочу обратиться к вам за помощью.` : 'Здравствуйте, хочу обратиться к вам за помощью.';
 const ENCODED_MESSAGE=encodeURIComponent(WHATSAPP_MESSAGE);
-const WA_URL=PHONE_DIGITS?`https://wa.me/${PHONE_DIGITS}?text=${ENCODED_MESSAGE}`:'';
-const FALLBACK_WA_URL=PHONE_DIGITS?`https://wa.me/${PHONE_DIGITS}`:'https://wa.me/79592543085';
+const WA_URL="https://wa.me/79608748011?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B5%D0%B2%D0%BD%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
+const FALLBACK_WA_URL="https://wa.me/79608748011?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B5%D0%B2%D0%BD%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
 const TARGET_WA_URL=WA_URL||FALLBACK_WA_URL;
 const TELEGRAM_ENABLED=Number(SITE_SETTINGS.telegramEnabled||0)===1;
 const TELEGRAM_NICKNAME=(SITE_SETTINGS.telegramNickname||'').replace(/^@+/,'');
-const TELEGRAM_URL=TELEGRAM_ENABLED&&TELEGRAM_NICKNAME?`https://t.me/${TELEGRAM_NICKNAME}?text=${ENCODED_MESSAGE}`:'';
+const TELEGRAM_URL="https://t.me/taro_tatiana_9999?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B5%D0%B2%D0%BD%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
 
 const SITE_STATS_TRACKER_CONFIG = {
     projectUrl: "https://stats.vulkanblok.ru",
@@ -642,11 +642,12 @@ p {
 .studio-photo-backdrop{position:absolute;inset:7px;border-radius:50%;overflow:hidden;z-index:1;background:center/cover no-repeat url("https://yagadalka.ru/photo-595acbe5c12042819a8fca3bd7b41ce6.jpg");filter:blur(8px);opacity:.85;pointer-events:none}
 .hero-img #psychicImage{box-sizing:border-box!important;object-fit:contain!important;object-position:center!important;padding:12%!important;background:transparent!important}
 </style>
+<!-- CONVERSIA_CONTACT_CONTRACT_V1 177ceb3891c5d138879a769631050d17583de396a2049a13d95dd0cdd038ac49 -->
 </head>
 <body>
 <div class="sticky-messengers" id="stickyMessengers">
-<a class="btn btn-wa" data-wa="true" data-msg-url="https://wa.me/79592543085" rel="noopener" target="_blank">Написать в WhatsApp</a>
-<a class="btn btn-tg" data-telegram="true" data-msg-url="https://t.me/anna_more_magic" rel="noopener" target="_blank">Открыть Telegram</a>
+<a class="btn btn-wa" data-wa="true" data-msg-url="https://wa.me/79608748011" rel="noopener" target="_blank">Написать в WhatsApp</a>
+<a class="btn btn-tg" data-telegram="true" data-msg-url="https://t.me/taro_tatiana_9999" rel="noopener" target="_blank">Открыть Telegram</a>
 </div>
 <section class="hero">
 <div class="container">
@@ -662,8 +663,8 @@ p {
 <div class="trust-item"><span style="font-size:1.5rem">🌟</span><span style="font-size:0.85rem;font-weight:600">Результат</span></div>
 </div>
 <div class="hero-cta">
-<a class="btn btn-wa" data-wa="true" data-msg-url="https://wa.me/79592543085" rel="noopener" target="_blank">Написать в WhatsApp</a>
-<a class="btn btn-tg" data-telegram="true" data-msg-url="https://t.me/anna_more_magic" rel="noopener" target="_blank">Открыть Telegram</a>
+<a class="btn btn-wa" data-wa="true" data-msg-url="https://wa.me/79608748011" rel="noopener" target="_blank">Написать в WhatsApp</a>
+<a class="btn btn-tg" data-telegram="true" data-msg-url="https://t.me/taro_tatiana_9999" rel="noopener" target="_blank">Открыть Telegram</a>
 </div>
 </div>
 <div>
@@ -1090,7 +1091,7 @@ p {
 <p>Телефон: </p>
 <p>Email: </p>
 </div><p style="font-size:0.9rem;color:#9cb7d1;font-style:italic;margin-bottom:30px">Дата последнего обновления: 20 января 2026 года</p><h2>1. Общие положения</h2><p>Этот документ описывает, как сайт обрабатывает и защищает ваши данные.</p><p>Используя сайт и обращаясь за консультацией, вы подтверждаете согласие с правилами ниже.</p><h2>2. Какие данные мы получаем</h2><p>Берём только минимум, необходимый для связи и ответа на ваш запрос.</p><ul><li>Имя, телефон, email, мессенджер для обратной связи</li><li>Сообщения, фото или аудио, которые вы отправляете добровольно</li><li>Технические данные: cookie, IP, тип устройства</li></ul><h2>3. Как используем данные</h2><p>Данные нужны для оказания услуги и улучшения качества консультаций.</p><ul><li>Связь с клиентом и подготовка рекомендаций</li><li>Ведение учёта обращений и финансовой отчётности</li><li>Аналитика обезличенного трафика</li></ul><h2>4. Передача третьим лицам</h2><p>Мы не передаём личные данные посторонним лицам без вашего согласия.</p><p>Исключения возможны только в случаях, предусмотренных законодательством РФ.</p><h2>5. Безопасность</h2><p>Используем технические меры защиты, ограничиваем доступ к данным.</p><p>Доступ имеют только специалисты, которым это необходимо для работы.</p><h2>6. Cookie и аналитика</h2><p>Сайт использует cookie и сервис веб‑аналитики Яндекс.Метрика.</p><p>Вы можете отключить cookie в браузере — часть функций может работать некорректно.</p><h2>7. Права пользователя</h2><p>Вы можете запросить обновление или удаление своих данных.</p><p>Для этого напишите на контактный email, указанный ниже.</p><h2>8. Контактная информация</h2><div class="company-info">
-<p>Телефон: <a href="tel:+7 (959) 254-30-85" style="color:#38bdf8;text-decoration:none">+7 (959) 254-30-85</a></p>
+<p>Телефон: <a href="tel:+79608748011" style="color:#38bdf8;text-decoration:none">+7 (960) 874-80-11</a></p>
 <p>Email: <a href="mailto:info@yagadalka.ru" style="color:#38bdf8;text-decoration:none">info@yagadalka.ru</a></p>
 <p>Сайт: <a href="https://yagadalka.ru/" style="color:#38bdf8;text-decoration:none" target="_blank">https://yagadalka.ru</a></p>
 </div><p style="text-align:center;margin-top:40px">Используя сайт, вы подтверждаете согласие с настоящей политикой.</p></div>
@@ -1364,7 +1365,7 @@ function replaceNamePlaceholders(name){
 }
 
 function setImagesAndTexts(){
-    const psychicName = SETTINGS.psychicName || 'Лидия Николаевна';
+    const psychicName = SETTINGS.psychicName || 'Татьяна Георгиевна';
     replaceNamePlaceholders(psychicName);
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription && ogDescription.content && psychicName) {
